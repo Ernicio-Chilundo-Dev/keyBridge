@@ -36,4 +36,20 @@ int main(void)
     server_addr.sin_family = AF_INET;
     server_addr.sin_port = htons(PORT);
 
+    // Connect to the Android server
+    if (inet_pton(AF_INET, SERVER_IP, &server_addr.sin_addr) <= 0)
+    {
+        perror("Invalid address!");
+        exit(1);
+    }
+
+    if (connect(sock, (struct sockaddr*)&server_addr, sizeof(server_addr)) < 0)
+    {
+        perror("Faild to connect!");
+        exit(1);
+    }
+
+    printf("KeyBridge connect to Android (%s, %d)", SERVER_IP, PORT);
+    printf("Press key (ESC to exit!)\n");
+
 }
