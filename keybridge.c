@@ -52,4 +52,16 @@ int main(void)
     printf("KeyBridge connect to Android (%s, %d)", SERVER_IP, PORT);
     printf("Press key (ESC to exit!)\n");
 
+    while (1)
+    {
+        key = getch(); // Capture the key
+        if (key == 27) break; // ESC to exit
+
+        send(sock, &key, 1, 0); // Send key
+        printf("[Sent] %c\n", key);
+    }
+    
+    close(sock);
+    printf("Connection closed.\n");
+
 }
