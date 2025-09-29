@@ -19,3 +19,21 @@ char getch(){
     TCSETATTR(STDIN_FILENO, TCSANOW, &newt);
     return ch;
 }
+
+int main(void)
+{
+    int sock;
+    struct sockaddr_in server_addr;
+    char key;
+
+    // Create socket
+    if ((sock = socket(AF_INET, SOCK_STREAM, 0)) < 0)
+    {
+        perror("Faild to create socket!");
+        exit(1);
+    }
+    
+    server_addr.sin_family = AF_INET;
+    server_addr.sin_port = htons(PORT);
+
+}
